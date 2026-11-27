@@ -3,10 +3,11 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Alma.Abridged"
         mc:Ignorable="d"
         Title="MainWindow" Width="1100" Height="700" 
-        Background="#202020">
+        Background="#202020"
+        FontFamily="Consolas"
+        FontSize="14">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -15,7 +16,45 @@
         
         <Border Grid.Column="0" 
                 Name="TerminalArea" 
-                Background="Black"/>
+                Background="Black">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto"></RowDefinition>
+                </Grid.RowDefinitions>
+                <ScrollViewer Grid.Row="0"
+                              VerticalScrollBarVisibility="Auto">
+                    <ItemsControl Name="TerminalOutput">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock 
+                                    Foreground="Blue"
+                                    Text="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>    
+                </ScrollViewer>
+                
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock 
+                        Foreground="Blue"
+                        Text=">" />
+                    <TextBox 
+                        Name="TerminalInput"
+                        Grid.Column="1"
+                        Background="Black" 
+                        Foreground="Blue"
+                        CaretBrush="Blue"
+                        BorderThickness="0"
+                        VerticalContentAlignment="Center"
+                        KeyDown="TerminalInput_OnKeyDown"/>
+                </Grid>
+            </Grid>
+        </Border>
         
         <Border Grid.Column="1"
                 Name="Sidebar"

@@ -8,4 +8,8 @@
         <UseWPF>true</UseWPF>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\Alma.Terminal\Alma.Terminal.csproj" />
+    </ItemGroup>
+
 </Project>

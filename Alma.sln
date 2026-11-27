@@ -6,6 +6,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alma.Debugger", "Alma.Debug
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alma.Abridged", "Alma.Abridged\Alma.Abridged.csproj", "{BD055E7A-0A24-431F-9A91-F9376B7B83C1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alma.Terminal", "Alma.Terminal\Alma.Terminal.csproj", "{127DC466-E0A4-4214-AEBF-52BA29FD6163}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{BD055E7A-0A24-431F-9A91-F9376B7B83C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BD055E7A-0A24-431F-9A91-F9376B7B83C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BD055E7A-0A24-431F-9A91-F9376B7B83C1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{127DC466-E0A4-4214-AEBF-52BA29FD6163}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{127DC466-E0A4-4214-AEBF-52BA29FD6163}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{127DC466-E0A4-4214-AEBF-52BA29FD6163}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{127DC466-E0A4-4214-AEBF-52BA29FD6163}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
