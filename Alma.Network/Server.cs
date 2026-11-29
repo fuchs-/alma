@@ -1,5 +1,7 @@
 ﻿namespace Alma.Network;
 
-public class Server
+public abstract class Server(ComputerId id) 
+    : Computer(id)
 {
+    
 }
