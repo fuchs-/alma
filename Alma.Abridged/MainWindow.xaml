@@ -23,7 +23,8 @@
                     <RowDefinition Height="Auto"></RowDefinition>
                 </Grid.RowDefinitions>
                 <ScrollViewer Grid.Row="0"
-                              VerticalScrollBarVisibility="Auto">
+                              VerticalScrollBarVisibility="Auto"
+                              ScrollChanged="ScrollViewer_OnScrollChanged">
                     <ItemsControl Name="TerminalOutput">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>

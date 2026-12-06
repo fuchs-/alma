@@ -1,17 +1,12 @@
-﻿using Microsoft.Data.Sqlite;
+﻿namespace Alma.Network.Persistence.Migrations;
 
-namespace Alma.Network.Persistence;
-
-public class Migration001_CreateBanking : ISqliteMigration
+internal class Migration001_CreateBanking : IDatabaseMigration
 {
     public int Version => 1;
     
-    public void Up(SqliteConnection connection, SqliteTransaction transaction)
+    public void Up(IDatabaseConnection database)
     {
-        using var command = connection.CreateCommand();
-        command.Transaction = transaction;
-
-        command.CommandText =
+        using var command = database.CreateCommand(
             """
             CREATE TABLE BankAccounts
             (
@@ -29,13 +24,13 @@ public class Migration001_CreateBanking : ISqliteMigration
                 Description TEXT NOT NULL,
                 
                 FOREIGN KEY (AccountId) 
-                REFERENCES BankAccounts (Id);
+                REFERENCES BankAccounts (Id)
             );
             
             CREATE INDEX IX_BankTransactions_AccountId
                 ON BankTransactions (AccountId);
-            """;
-        
-        command.ExecuteNonQuery();
+            """
+            );
+        command.Execute();
     }
 }

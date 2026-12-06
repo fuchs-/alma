@@ -1,4 +1,4 @@
-﻿namespace Alma.Network.Persistence;
+﻿namespace Alma.Network.Persistence.Sqlite;
 
 internal sealed class SqliteDatabaseInitializer(SqliteDatabase database)
 {

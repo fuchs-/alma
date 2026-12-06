@@ -1,4 +1,5 @@
-﻿using System.Windows.Input;
+﻿using System.Windows.Controls;
+using System.Windows.Input;
 using Alma.Terminal;
 
 namespace Alma.Abridged;
@@ -30,5 +31,13 @@ public partial class MainWindow
         TerminalInput.Clear();
         
         _terminalEngine.WriteLine(text);
+    }
+
+    private void ScrollViewer_OnScrollChanged(object sender, ScrollChangedEventArgs e)
+    {
+        if (e.ExtentHeightChange > 0)
+        {
+            ((ScrollViewer)sender).ScrollToEnd();
+        }
     }
 }

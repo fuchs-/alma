@@ -2,7 +2,7 @@
 
 internal interface IBankTransactionRepository
 {
-    BankTransaction Get(long id);
+    BankTransaction? Get(long id);
     void Add(BankTransaction transaction);
-    IReadOnlyList<BankTransaction> GetByAccount(long accountId, int offset, int limit);
+    IReadOnlyList<BankTransaction> GetByAccount(long accountId, int limit = 50, int offset = 0);
 }

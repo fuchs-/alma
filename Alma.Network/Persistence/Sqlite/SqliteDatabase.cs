@@ -1,6 +1,6 @@
 ﻿using Microsoft.Data.Sqlite;
 
-namespace Alma.Network.Persistence;
+namespace Alma.Network.Persistence.Sqlite;
 
 internal sealed class SqliteDatabase
 {

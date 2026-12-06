@@ -2,6 +2,6 @@
 
 internal interface IBankAccountRepository
 {
-    BankAccount Get(long id);
+    BankAccount? Get(long id);
     void Save(BankAccount account);
 }

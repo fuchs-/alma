@@ -1,10 +1,10 @@
 ﻿namespace Alma.Network.Economy;
 
-public class BankAccount
+public class BankAccount(long id, decimal balance)
 {
-    public long Id { get; }
-    public decimal Balance { get; private set; }
-
+    public long Id { get; } = id;
+    public decimal Balance { get; private set; } = balance;
+    
     public void Deposit(decimal amount)
     {
         if (amount <= 0)
@@ -22,4 +22,7 @@ public class BankAccount
         
         Balance -= amount;
     }
+    
+    public static BankAccount CreateNew(long id) 
+        => new BankAccount(id, 0);
 }
