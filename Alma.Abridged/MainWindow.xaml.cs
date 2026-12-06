@@ -1,18 +1,24 @@
 ﻿using System.Windows.Controls;
 using System.Windows.Input;
+using Alma.Abridged.ViewItems;
 using Alma.Terminal;
 
 namespace Alma.Abridged;
 
 public partial class MainWindow
 {
-    private readonly TerminalEngine _terminalEngine = new();
+    private readonly TerminalEngine _terminalEngine;
+    private readonly TerminalViewItem _terminalViewItem;
+    
     public MainWindow()
     {
         InitializeComponent();
+
+        _terminalEngine = new();
+        _terminalViewItem = new(_terminalEngine);
         
-        TerminalOutput.ItemsSource = _terminalEngine.Lines;
-        _terminalEngine.ContentChanged += OnTerminalContentChanged;
+        TerminalOutput.ItemsSource = _terminalViewItem.Lines;
+        _terminalViewItem.ContentChanged += OnTerminalContentChanged;
     }
 
     private void OnTerminalContentChanged()
@@ -30,7 +36,7 @@ public partial class MainWindow
         var text = TerminalInput.Text;
         TerminalInput.Clear();
         
-        _terminalEngine.WriteLine(text);
+        _terminalEngine.Read(text);
     }
 
     private void ScrollViewer_OnScrollChanged(object sender, ScrollChangedEventArgs e)

@@ -1,4 +1,4 @@
-﻿namespace Alma.Network.Economy;
+﻿namespace Alma.Network.Banking;
 
 internal class Bank(
     IBankAccountRepository accountRepo,

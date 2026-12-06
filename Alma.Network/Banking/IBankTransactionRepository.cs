@@ -1,4 +1,4 @@
-﻿namespace Alma.Network.Economy;
+﻿namespace Alma.Network.Banking;
 
 internal interface IBankTransactionRepository
 {

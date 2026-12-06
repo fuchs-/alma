@@ -1,5 +1,5 @@
 ﻿using System.Globalization;
-using Alma.Network.Economy;
+using Alma.Network.Banking;
 
 namespace Alma.Network.Persistence.Repositories;
 

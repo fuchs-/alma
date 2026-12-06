@@ -6,4 +6,8 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\Alma.Network\Alma.Network.csproj" />
+    </ItemGroup>
+
 </Project>

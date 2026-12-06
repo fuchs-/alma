@@ -1,21 +1,69 @@
-﻿namespace Alma.Terminal;
+﻿using Alma.Network;
+
+namespace Alma.Terminal;
 
 public class TerminalEngine
 {
-    private readonly List<string> _lines = [ string.Empty ];
-    public IReadOnlyList<string> Lines => _lines;
+    private readonly NetworkEngine _network = new();
+    private readonly List<TerminalLine> _lines = [ new() ];
     
-    public event Action? ContentChanged;
+    public IReadOnlyList<TerminalLine> Lines => _lines;
+    public TerminalLine CurrentLine
+    {
+        get => _lines[^1];
+        private set => _lines[^1] = value;
+    }
+    
+    public event Action<TerminalContentChangedEventArgs>? ContentChanged;
         
     public void Write(string text)
     {
-        _lines[^1] += text;
-        ContentChanged?.Invoke();
+        CurrentLine = CurrentLine.Append(text);
+        ContentChanged?.Invoke(
+            new(
+                TerminalChangeType.AppendedToLine
+                ));
     }
 
-    public void WriteLine(string text)
+    public void WriteLine(
+        string text, 
+        TerminalLineFlavor flavor = TerminalLineFlavor.Normal
+        )
     {
-        _lines.Add(text);
-        ContentChanged?.Invoke();
+        WriteLine(
+            new TerminalLine(
+                text,
+                flavor
+            ));
+    }
+
+    public void WriteLine(TerminalLine line)
+    {
+        _lines.Add(line);
+        ContentChanged?.Invoke(
+            new (
+                TerminalChangeType.LineAdded
+                ));
+    }
+
+    public void Clear()
+    {
+        _lines.Clear();
+        _lines.Add( new() );
+        
+        ContentChanged?.Invoke(
+            new(
+                TerminalChangeType.Cleared
+                ));
+    }
+
+    public void Read(string text)
+    {
+        var response = _network.Execute(text.Split(' '));
+        WriteLine(
+            new TerminalLine(
+                response,
+                TerminalLineFlavor.Info
+                ));
     }
 }

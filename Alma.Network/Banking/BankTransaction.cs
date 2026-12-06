@@ -1,4 +1,4 @@
-﻿namespace Alma.Network.Economy;
+﻿namespace Alma.Network.Banking;
 
 public readonly record struct BankTransaction(
     long Id,

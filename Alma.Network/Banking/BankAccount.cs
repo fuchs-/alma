@@ -1,4 +1,4 @@
-﻿namespace Alma.Network.Economy;
+﻿namespace Alma.Network.Banking;
 
 public class BankAccount(long id, decimal balance)
 {

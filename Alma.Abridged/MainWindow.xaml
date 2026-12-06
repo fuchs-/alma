@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vi="clr-namespace:Alma.Abridged.ViewItems"
         mc:Ignorable="d"
         Title="MainWindow" Width="1100" Height="700" 
         Background="#202020"
@@ -27,10 +28,10 @@
                               ScrollChanged="ScrollViewer_OnScrollChanged">
                     <ItemsControl Name="TerminalOutput">
                         <ItemsControl.ItemTemplate>
-                            <DataTemplate>
+                            <DataTemplate DataType="{x:Type vi:TerminalLineViewItem}">
                                 <TextBlock 
-                                    Foreground="Blue"
-                                    Text="{Binding}" />
+                                    Foreground="{Binding Brush}"
+                                    Text="{Binding Text}" />
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>    
@@ -42,14 +43,14 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock 
-                        Foreground="Blue"
+                        Foreground="White"
                         Text=">" />
                     <TextBox 
                         Name="TerminalInput"
                         Grid.Column="1"
                         Background="Black" 
-                        Foreground="Blue"
-                        CaretBrush="Blue"
+                        Foreground="White"
+                        CaretBrush="White"
                         BorderThickness="0"
                         VerticalContentAlignment="Center"
                         KeyDown="TerminalInput_OnKeyDown"/>
