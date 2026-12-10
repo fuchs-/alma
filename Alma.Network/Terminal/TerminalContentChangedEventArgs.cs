@@ -1,4 +1,4 @@
-﻿namespace Alma.Terminal;
+﻿namespace Alma.Network.Terminal;
 
 public class TerminalContentChangedEventArgs(TerminalChangeType type)
     : EventArgs

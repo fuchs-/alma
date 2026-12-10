@@ -1,11 +1,11 @@
 ﻿using System.Windows.Media;
-using Alma.Terminal;
+using Alma.Network.Terminal;
 
 namespace Alma.Abridged.ViewItems;
 
 internal class TerminalViewItem
 {
-    private readonly TerminalEngine _engine;
+    private readonly ITerminalEngine _engine;
     private readonly List<TerminalLineViewItem> _lines;
 
     private TerminalLineViewItem CurrentLine
@@ -18,7 +18,7 @@ internal class TerminalViewItem
     
     public event Action? ContentChanged;
 
-    public TerminalViewItem(TerminalEngine engine)
+    public TerminalViewItem(ITerminalEngine engine)
     {
         _engine = engine;
         _lines = [new()];

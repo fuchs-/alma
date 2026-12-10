@@ -1,4 +1,5 @@
 ﻿using Alma.Network.Persistence;
+using Alma.Network.Terminal;
 
 namespace Alma.Network.Core;
 
@@ -9,13 +10,12 @@ public class NetworkEngine : IDisposable
 
     private readonly PersistenceService _persistenceService;
 
-    public NetworkEngine()
+    public NetworkEngine(string databaseFilePath)
     {
-        _persistenceService = new PersistenceService();
+        _persistenceService = new PersistenceService(databaseFilePath);
         _services.Add(_persistenceService);
     }
     
-    // Initialize the Network
     public void Initialize()
     {
         var context = new NetworkServiceContext(_persistenceService);
@@ -32,8 +32,13 @@ public class NetworkEngine : IDisposable
             service.Dispose();
         }
     }
-    
-    public string Execute(params string[] args)
+
+    public ITerminalEngine OpenTerminal()
+    {
+        return new TerminalEngine(this);
+    }
+
+    public string SubmitCommand(string[] args)
     {
         return "Input: " + string.Join(", ", args);
     }

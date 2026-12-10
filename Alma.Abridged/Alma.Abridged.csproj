@@ -9,7 +9,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Alma.Terminal\Alma.Terminal.csproj" />
+      <ProjectReference Include="..\Alma.Network\Alma.Network.csproj" />
     </ItemGroup>
 
 </Project>

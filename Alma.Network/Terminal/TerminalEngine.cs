@@ -1,12 +1,12 @@
 ﻿using System.CommandLine.Parsing;
-using Alma.Network;
 using Alma.Network.Core;
 
-namespace Alma.Terminal;
+namespace Alma.Network.Terminal;
 
-public class TerminalEngine
+internal class TerminalEngine(NetworkEngine network)
+    : ITerminalEngine
 {
-    private readonly NetworkEngine _network = new();
+    private readonly NetworkEngine _network = network;
     private readonly List<TerminalLine> _lines = [ new() ];
     
     public IReadOnlyList<TerminalLine> Lines => _lines;
@@ -59,10 +59,10 @@ public class TerminalEngine
                 ));
     }
 
-    public void Read(string text)
+    public void Input(string text)
     {
         var args = CommandLineParser.SplitCommandLine(text);
-        var response = _network.Execute(args.ToArray());
+        var response = _network.SubmitCommand(args.ToArray());
         WriteLine(
             new TerminalLine(
                 response,

@@ -1,24 +1,35 @@
-﻿using System.Windows.Controls;
+﻿using System.ComponentModel;
+using System.Windows.Controls;
 using System.Windows.Input;
 using Alma.Abridged.ViewItems;
-using Alma.Terminal;
+using Alma.Network.Core;
+using Alma.Network.Terminal;
 
 namespace Alma.Abridged;
 
 public partial class MainWindow
 {
-    private readonly TerminalEngine _terminalEngine;
+    private readonly NetworkEngine _networkEngine;
+    private readonly ITerminalEngine _terminalEngine;
     private readonly TerminalViewItem _terminalViewItem;
     
     public MainWindow()
     {
         InitializeComponent();
 
-        _terminalEngine = new();
+        _networkEngine = new("./alma.db");
+        _terminalEngine = _networkEngine.OpenTerminal();
+        
         _terminalViewItem = new(_terminalEngine);
         
         TerminalOutput.ItemsSource = _terminalViewItem.Lines;
         _terminalViewItem.ContentChanged += OnTerminalContentChanged;
+    }
+
+    protected override void OnClosing(CancelEventArgs e)
+    {
+        base.OnClosing(e);
+        _networkEngine.Dispose();
     }
 
     private void OnTerminalContentChanged()
@@ -36,7 +47,7 @@ public partial class MainWindow
         var text = TerminalInput.Text;
         TerminalInput.Clear();
         
-        _terminalEngine.Read(text);
+        _terminalEngine.Input(text);
     }
 
     private void ScrollViewer_OnScrollChanged(object sender, ScrollChangedEventArgs e)

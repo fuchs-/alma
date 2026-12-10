@@ -6,12 +6,10 @@ using Alma.Network.Persistence.Sqlite;
 
 namespace Alma.Network.Persistence;
 
-internal class PersistenceService : INetworkService
+internal class PersistenceService(string databaseFilePath) : INetworkService
 {
-    private static readonly string DatabasePath = "alma.db";
-    
     private readonly SqliteDatabase _database 
-        = new SqliteDatabase(DatabasePath);
+        = new SqliteDatabase(databaseFilePath);
 
     private IDatabaseConnection? _connection;
     
