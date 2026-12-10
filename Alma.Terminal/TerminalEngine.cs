@@ -1,4 +1,6 @@
-﻿using Alma.Network;
+﻿using System.CommandLine.Parsing;
+using Alma.Network;
+using Alma.Network.Core;
 
 namespace Alma.Terminal;
 
@@ -59,7 +61,8 @@ public class TerminalEngine
 
     public void Read(string text)
     {
-        var response = _network.Execute(text.Split(' '));
+        var args = CommandLineParser.SplitCommandLine(text);
+        var response = _network.Execute(args.ToArray());
         WriteLine(
             new TerminalLine(
                 response,

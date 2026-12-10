@@ -2,10 +2,7 @@
 
 internal static class DatabaseMigrationRunner
 {
-    public static void Run(
-        IDatabaseConnection database,
-        IReadOnlyList<IDatabaseMigration> migrations
-        )
+    public static void Run(IDatabaseConnection database)
     {
         using var command = database.CreateCommand(
             """
@@ -19,7 +16,7 @@ internal static class DatabaseMigrationRunner
 
         database.BeginTransaction();
         
-        foreach (var migration in migrations)
+        foreach (var migration in GetMigrations())
         {
             if (migration.Version <= version)
                 continue;
@@ -44,5 +41,10 @@ internal static class DatabaseMigrationRunner
         }
         
         database.Commit();
+    }
+
+    private static IEnumerable<IDatabaseMigration> GetMigrations()
+    {
+        yield return new Migration001_CreateBanking();
     }
 }

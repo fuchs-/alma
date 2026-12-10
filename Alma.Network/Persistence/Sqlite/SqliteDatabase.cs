@@ -17,6 +17,26 @@ internal sealed class SqliteDatabase
         
         _connectionString = connStringBuilder.ToString();
     }
+    
+    public void Initialize()
+    {
+        using var connection = OpenConnection();
+        using var command =  connection.CreateCommand();
+
+        command.CommandText =
+            """
+            CREATE TABLE IF NOT EXISTS SchemaVersion
+            (
+                Id INTEGER PRIMARY KEY CHECK (Id = 1),
+                Version INTEGER NOT NULL
+            );
+
+            INSERT OR IGNORE INTO SchemaVersion (Id, Version)
+            VALUES (1, 0);
+            """;
+        
+        command.ExecuteNonQuery();
+    }
 
     public SqliteConnection OpenConnection()
     {
