@@ -2,14 +2,15 @@
 using System.Windows.Controls;
 using System.Windows.Input;
 using Alma.Abridged.ViewItems;
-using Alma.Network.Core;
-using Alma.Network.Terminal;
+using Alma.Engine;
+using Alma.Engine.Network;
+using Alma.Engine.Terminal;
 
 namespace Alma.Abridged;
 
 public partial class MainWindow
 {
-    private readonly NetworkEngine _networkEngine;
+    private readonly AlmaEngine _engine;
     private readonly ITerminalEngine _terminalEngine;
     private readonly TerminalViewItem _terminalViewItem;
     
@@ -17,8 +18,8 @@ public partial class MainWindow
     {
         InitializeComponent();
 
-        _networkEngine = new("./alma.db");
-        _terminalEngine = _networkEngine.OpenTerminal();
+        _engine = new ("./Alma.db");
+        _terminalEngine = _engine.OpenTerminal();
         
         _terminalViewItem = new(_terminalEngine);
         
@@ -29,7 +30,7 @@ public partial class MainWindow
     protected override void OnClosing(CancelEventArgs e)
     {
         base.OnClosing(e);
-        _networkEngine.Dispose();
+        _engine.Dispose();
     }
 
     private void OnTerminalContentChanged()

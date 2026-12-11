@@ -6,7 +6,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alma.Debugger", "Alma.Debug
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alma.Abridged", "Alma.Abridged\Alma.Abridged.csproj", "{BD055E7A-0A24-431F-9A91-F9376B7B83C1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alma.Network", "Alma.Network\Alma.Network.csproj", "{44DF7C74-3D61-4C63-B4F4-913682B07814}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alma.Engine", "Alma.Engine\Alma.Engine.csproj", "{44DF7C74-3D61-4C63-B4F4-913682B07814}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
