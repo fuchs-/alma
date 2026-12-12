@@ -1,10 +1,9 @@
 ﻿using Alma.Engine.Banking;
-using Alma.Engine.Core;
 using Alma.Engine.Network;
 using Alma.Engine.Persistence;
 using Alma.Engine.Terminal;
 
-namespace Alma.Engine;
+namespace Alma.Engine.Core;
 
 // *** LONG LIVE THE MOTHER CLASS ***
 public class AlmaEngine : IInitializable

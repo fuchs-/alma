@@ -1,6 +1,6 @@
 ﻿namespace Alma.Engine.Core;
 
-public interface IInitializable : IDisposable
+internal interface IInitializable : IDisposable
 {
     void Initialize();
 }

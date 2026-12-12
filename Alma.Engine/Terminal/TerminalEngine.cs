@@ -1,5 +1,5 @@
 ﻿using System.CommandLine.Parsing;
-using Alma.Engine.Network;
+using Alma.Engine.Core;
 
 namespace Alma.Engine.Terminal;
 

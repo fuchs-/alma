@@ -3,14 +3,10 @@ using Alma.Engine.Banking;
 
 namespace Alma.Engine.Persistence.Repositories;
 
-internal class BankAccountRepository : IBankAccountRepository
+internal class BankAccountRepository : RepositoryBase, IBankAccountRepository
 {
-    private readonly IDatabaseConnection _database;
-
     public BankAccountRepository(IDatabaseConnection database)
-    {
-        _database = database;
-    }
+        :base(database) { }
     
     public BankAccount? Get(long id)
     {

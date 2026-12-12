@@ -1,10 +1,32 @@
 ﻿namespace Alma.Engine.Persistence.Migrations;
 
-internal class Migration001_CreateBanking : IDatabaseMigration
+internal class Migration001 : IDatabaseMigration
 {
     public int Version => 1;
     
     public void Up(IDatabaseConnection database)
+    {
+            CreateWorldMetadata(database);
+            CreateBanking(database);
+    }
+
+    private void CreateWorldMetadata(IDatabaseConnection database)
+    {
+        using var command = database.CreateCommand(
+            """
+            CREATE TABLE WorldMetadata (
+                Key TEXT PRIMARY KEY,
+                Value TEXT NOT NULL
+            );
+
+            INSERT INTO WorldMetadata (Key, Value)
+            VALUES ('IsInitialized', '0');
+            """
+            );
+        command.Execute();
+    }
+
+    private void CreateBanking(IDatabaseConnection database)
     {
         using var command = database.CreateCommand(
             """
@@ -26,11 +48,11 @@ internal class Migration001_CreateBanking : IDatabaseMigration
                 FOREIGN KEY (AccountId) 
                 REFERENCES BankAccounts (Id)
             );
-            
+
             CREATE INDEX IX_BankTransactions_AccountId
                 ON BankTransactions (AccountId);
             """
-            );
+        );
         command.Execute();
     }
 }

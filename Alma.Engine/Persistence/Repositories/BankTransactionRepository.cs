@@ -4,14 +4,10 @@ using Alma.Engine.Banking;
 
 namespace Alma.Engine.Persistence.Repositories;
 
-internal class BankTransactionRepository : IBankTransactionRepository
+internal class BankTransactionRepository : RepositoryBase, IBankTransactionRepository
 {
-    private readonly IDatabaseConnection _database;
-
     public BankTransactionRepository(IDatabaseConnection database)
-    {
-        _database = database;
-    }
+        : base(database) { }
     
     public BankTransaction? Get(long id)
     {

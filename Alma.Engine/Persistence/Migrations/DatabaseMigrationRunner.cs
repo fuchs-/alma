@@ -13,38 +13,53 @@ internal static class DatabaseMigrationRunner
             );
 
         var version = command.ExecuteScalar<long>();
-
-        database.BeginTransaction();
         
         foreach (var migration in GetMigrations())
         {
             if (migration.Version <= version)
                 continue;
             
-            migration.Up(database);
-            
-            using var versionCommand = database.CreateCommand(
-                """
-                UPDATE SchemaVersion
-                SET Version = @version
-                WHERE Id = 1;
-                """
-                );
-            
-            versionCommand.AddParameter(
-                "@version", 
-                migration.Version
-                );
-            versionCommand.Execute();
-            
-            version = migration.Version;
+            try
+            {
+                database.BeginTransaction();
+                
+                migration.Up(database);
+
+                UpdateVersion(database, migration.Version);
+
+                database.Commit();
+                version = migration.Version;
+            }
+            catch
+            {
+                database.Rollback();
+                throw;
+            }
         }
-        
-        database.Commit();
+    }
+
+    private static void UpdateVersion(
+        IDatabaseConnection database, 
+        int version
+        )
+    {
+        using var command = database.CreateCommand(
+            """
+            UPDATE SchemaVersion
+            SET Version = @version
+            WHERE Id = 1;
+            """
+        );
+
+        command.AddParameter(
+            "@version",
+            version
+        );
+        command.Execute();
     }
 
     private static IEnumerable<IDatabaseMigration> GetMigrations()
     {
-        yield return new Migration001_CreateBanking();
+        yield return new Migration001();
     }
 }
