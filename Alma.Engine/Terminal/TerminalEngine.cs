@@ -3,11 +3,11 @@ using Alma.Engine.Core;
 
 namespace Alma.Engine.Terminal;
 
-internal class TerminalEngine(AlmaEngine engine)
-    : ITerminalEngine
+internal class TerminalEngine
+    : ITerminalEngine, ITerminalOut
 {
-    private readonly AlmaEngine _engine = engine;
-    private readonly List<TerminalLine> _lines = [ new() ];
+    private readonly AlmaEngine _engine;
+    private readonly List<TerminalLine> _lines;
     
     public IReadOnlyList<TerminalLine> Lines => _lines;
     public TerminalLine CurrentLine
@@ -17,7 +17,13 @@ internal class TerminalEngine(AlmaEngine engine)
     }
     
     public event Action<TerminalContentChangedEventArgs>? ContentChanged;
-        
+
+    public TerminalEngine(AlmaEngine engine)
+    {
+        _engine = engine;
+        _lines = [new()];
+    }
+    
     public void Write(string text)
     {
         CurrentLine = CurrentLine.Append(text);
@@ -27,6 +33,8 @@ internal class TerminalEngine(AlmaEngine engine)
                 ));
     }
 
+    public void WriteLine() => WriteLine("");
+    
     public void WriteLine(
         string text, 
         TerminalLineFlavor flavor = TerminalLineFlavor.Normal
@@ -48,6 +56,25 @@ internal class TerminalEngine(AlmaEngine engine)
                 ));
     }
 
+    public void WriteCommandNotFound(string command)
+    {
+        WriteLine(
+            "Unrecognized command: " + command, 
+            TerminalLineFlavor.Error
+            );
+    }
+
+    public void WriteAvailableSubcommands(string commandFullName, IEnumerable<string> subcommands)
+    {
+        var flavor = TerminalLineFlavor.Info;
+        
+        WriteLine($"Available subcommands for '{commandFullName}':", flavor);
+        foreach (var command in subcommands)
+        {
+            WriteLine(command, flavor);
+        }
+    }
+    
     public void Clear()
     {
         _lines.Clear();
@@ -61,12 +88,8 @@ internal class TerminalEngine(AlmaEngine engine)
 
     public void Input(string text)
     {
+        WriteLine("> " + text);
         var args = CommandLineParser.SplitCommandLine(text);
-        var response = _engine.SubmitCommand(args.ToArray());
-        WriteLine(
-            new TerminalLine(
-                response,
-                TerminalLineFlavor.Info
-                ));
+        _engine.SubmitCommand(args.ToArray(), this);
     }
 }

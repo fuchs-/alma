@@ -2,7 +2,7 @@
 using System.Windows.Controls;
 using System.Windows.Input;
 using Alma.Abridged.ViewItems;
-using Alma.Engine.Core;
+using Alma.Engine;
 using Alma.Engine.Terminal;
 
 namespace Alma.Abridged;

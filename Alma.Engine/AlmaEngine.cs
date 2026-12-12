@@ -1,18 +1,22 @@
 ﻿using Alma.Engine.Banking;
+using Alma.Engine.Commands;
+using Alma.Engine.Core;
 using Alma.Engine.Network;
 using Alma.Engine.Persistence;
 using Alma.Engine.Terminal;
 
-namespace Alma.Engine.Core;
+namespace Alma.Engine;
 
 // *** LONG LIVE THE MOTHER CLASS ***
 public class AlmaEngine : IInitializable
 {
-    private readonly List<IEngineService> _services;
-
     private readonly PersistenceService _persistence;
     private readonly NetworkService _network;
     private readonly BankService _bank;
+ 
+    private readonly List<IEngineService> _services;
+    private readonly EngineContext _context;
+    private readonly DispatcherCommand _commandDispatcher;
 
     public AlmaEngine(string databaseFilePath)
     {
@@ -30,6 +34,12 @@ public class AlmaEngine : IInitializable
             _network,
             _bank
         ];
+        _context = new(_bank);
+        _commandDispatcher = new DispatcherCommand(
+            "root", 
+            new List<ICommand>(), 
+            shouldShowAvailableSubcommands:false
+            );
     }
     
     public void Initialize()
@@ -49,8 +59,8 @@ public class AlmaEngine : IInitializable
         return new TerminalEngine(this);
     }
 
-    public string SubmitCommand(string[] args)
+    internal void SubmitCommand(string[] args, ITerminalOut stdout)
     {
-        return "Input: " + string.Join(", ", args);
+        _commandDispatcher.Execute(args, stdout, _context);
     }
 }
