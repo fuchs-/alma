@@ -1,8 +1,9 @@
-﻿using Microsoft.Data.Sqlite;
+﻿using Alma.Engine.Core;
+using Microsoft.Data.Sqlite;
 
 namespace Alma.Engine.Persistence.Sqlite;
 
-internal sealed class SqliteDatabase
+internal sealed class SqliteDatabase : IInitializable
 {
     private readonly string _connectionString;
     
@@ -38,6 +39,8 @@ internal sealed class SqliteDatabase
         command.ExecuteNonQuery();
     }
 
+    public void Dispose() { }
+    
     public SqliteConnection OpenConnection()
     {
         var ret = new SqliteConnection(_connectionString);

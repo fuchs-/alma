@@ -1,6 +1,3 @@
 ﻿namespace Alma.Engine.Core;
 
-internal interface IEngineService : IDisposable
-{
-    public void Initialize();   
-}
+internal interface IEngineService : IInitializable;

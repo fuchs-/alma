@@ -7,29 +7,32 @@ using Alma.Engine.Persistence.Sqlite;
 
 namespace Alma.Engine.Persistence;
 
-internal class PersistenceService(string databaseFilePath) : IEngineService
+internal class PersistenceService : IEngineService
 {
-    private readonly SqliteDatabase _database 
-        = new SqliteDatabase(databaseFilePath);
-
-    private IDatabaseConnection? _connection;
+    private readonly SqliteDatabase _database;
+    private IDatabaseConnection _connection;
     
-    public IBankAccountRepository? BankAccountRepository { get; private set; }
-    public IBankTransactionRepository? BankTransactionRepository { get; private set; }
+    public IBankAccountRepository BankAccountRepository { get; private set; }
+    public IBankTransactionRepository BankTransactionRepository { get; private set; }
 
-    public void Initialize()
+    public PersistenceService(string databaseFilePath)
     {
-        _database.Initialize();
+        _database = new SqliteDatabase(databaseFilePath);
         _connection = new SqliteDatabaseConnection(_database);
         
-        DatabaseMigrationRunner.Run(_connection);
-
         BankAccountRepository = new BankAccountRepository(_connection);
         BankTransactionRepository = new BankTransactionRepository(_connection);
     }
 
+    public void Initialize()
+    {
+        _database.Initialize();
+        _connection.Initialize();
+        DatabaseMigrationRunner.Run(_connection);
+    }
+
     public void Dispose()
     {
-        _connection?.Dispose();
+        _connection.Dispose();
     }
 }

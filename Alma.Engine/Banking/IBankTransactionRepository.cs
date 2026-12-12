@@ -1,4 +1,6 @@
-﻿namespace Alma.Engine.Banking;
+﻿using Alma.Engine.Core;
+
+namespace Alma.Engine.Banking;
 
 internal interface IBankTransactionRepository
 {

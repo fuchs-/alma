@@ -5,24 +5,29 @@ namespace Alma.Engine.Persistence.Sqlite;
 internal sealed class SqliteDatabaseConnection
     : IDatabaseConnection
 {
-    private readonly SqliteConnection _connection;
+    private readonly SqliteDatabase _database;
+    private SqliteConnection _connection = null!;
     
     private SqliteTransaction? _transaction;
     
     public SqliteDatabaseConnection(SqliteDatabase database)
     {
-        _connection = database.OpenConnection();
+        _database = database;
+    }
+
+    public void Initialize()
+    {
+        _connection = _database.OpenConnection();
     }
     
     public void Dispose()
     {
         _transaction?.Dispose();
-        _connection.Dispose();
+        _connection?.Dispose();
     }
 
     public void BeginTransaction()
     {
-        
         if (_transaction is not null)
             throw new InvalidOperationException(
                 "A transaction is already active."

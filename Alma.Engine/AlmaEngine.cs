@@ -7,7 +7,7 @@ using Alma.Engine.Terminal;
 namespace Alma.Engine;
 
 // *** LONG LIVE THE MOTHER CLASS ***
-public class AlmaEngine : IEngineService
+public class AlmaEngine : IInitializable
 {
     private readonly List<IEngineService> _services;
 
@@ -19,7 +19,11 @@ public class AlmaEngine : IEngineService
     {
         _persistence = new(databaseFilePath);
         _network = new();
-        _bank = new();
+        
+        _bank = new(
+            _persistence.BankAccountRepository, 
+            _persistence.BankTransactionRepository
+            );
 
         _services =
         [

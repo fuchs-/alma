@@ -2,23 +2,21 @@
 
 namespace Alma.Engine.Banking;
 
-internal class BankService : IEngineService
+internal class BankService(
+    IBankAccountRepository _bankAccountRepo, 
+    IBankTransactionRepository _bankTransactionRepo
+    ) 
+    : IEngineService
 {
-    private IBankAccountRepository? _bankAccountRepo;
-    private IBankTransactionRepository? _bankTransactionRepo;
-    
     public void Initialize()
     {
     }
     
     public void Dispose() { }
-
+    
     public bool CreateAccountWithId(long id)
     {
-        if (_bankAccountRepo is null)
-            throw new InvalidOperationException("Bank Service is not initialized");
-        
-        if (_bankAccountRepo.Get(id) is not null)
+        if (AccountExists(id))
             return false;
 
         var account = new BankAccount(id, 0);
@@ -26,4 +24,7 @@ internal class BankService : IEngineService
         
         return true;
     }
+    
+    private bool AccountExists(long id)
+        => _bankAccountRepo.Get(id) is not null;
 }

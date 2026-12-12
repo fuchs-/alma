@@ -1,6 +1,8 @@
-﻿namespace Alma.Engine.Persistence;
+﻿using Alma.Engine.Core;
 
-internal interface IDatabaseConnection : IDisposable
+namespace Alma.Engine.Persistence;
+
+internal interface IDatabaseConnection : IInitializable
 {
     void BeginTransaction();
     void Commit();
