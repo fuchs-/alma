@@ -14,6 +14,7 @@ internal class PersistenceService : IEngineService
     
     public IBankAccountRepository BankAccountRepository { get; private set; }
     public IBankTransactionRepository BankTransactionRepository { get; private set; }
+    public WorldMetadataRepository  WorldMetadataRepository { get; private set; }
 
     public PersistenceService(string databaseFilePath)
     {
@@ -22,6 +23,7 @@ internal class PersistenceService : IEngineService
         
         BankAccountRepository = new BankAccountRepository(_connection);
         BankTransactionRepository = new BankTransactionRepository(_connection);
+        WorldMetadataRepository = new WorldMetadataRepository(_connection);
     }
 
     public void Initialize()

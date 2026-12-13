@@ -13,6 +13,12 @@ internal class BankService(
     }
     
     public void Dispose() { }
+
+    public decimal? GetBalance(long id)
+    {
+        var account = _bankAccountRepo.Get(id);
+        return account?.Balance;
+    }
     
     public bool CreateAccountWithId(long id)
     {

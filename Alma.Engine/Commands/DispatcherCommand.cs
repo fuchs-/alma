@@ -28,7 +28,7 @@ internal class DispatcherCommand : ICommand
         _fullName = fullName ?? name;
     }
     
-    public void Execute(string[] args, ITerminalOut stdout, EngineContext context)
+    public virtual void Execute(string[] args, ITerminalOut stdout, EngineContext context)
     {
         if (args.Length == 0)
         {
@@ -44,6 +44,7 @@ internal class DispatcherCommand : ICommand
             stdout.WriteCommandNotFound(args[0]);
             return;
         }
-        command.Execute(args[1..], stdout, context);
+        
+        command.Execute(args.Skip(1).ToArray(), stdout, context);
     }
 }

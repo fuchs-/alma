@@ -10,12 +10,11 @@ internal class WorldInitializer
     private readonly BankService _bankService;
 
     public WorldInitializer(
-        WorldMetadataRepository metadataRepository, 
-        BankService bankService
+        EngineContext context
         )
     {
-        _repo = metadataRepository;
-        _bankService = bankService;
+        _repo = context.Persistence.WorldMetadataRepository;
+        _bankService = context.Bank;
     }
 
     public void Run()

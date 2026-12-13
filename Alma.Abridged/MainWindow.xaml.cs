@@ -18,6 +18,8 @@ public partial class MainWindow
         InitializeComponent();
 
         _engine = new ("./Alma.db");
+        _engine.Initialize();
+        
         _terminalEngine = _engine.OpenTerminal();
         
         _terminalViewItem = new(_terminalEngine);

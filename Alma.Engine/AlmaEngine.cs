@@ -4,6 +4,7 @@ using Alma.Engine.Core;
 using Alma.Engine.Network;
 using Alma.Engine.Persistence;
 using Alma.Engine.Terminal;
+using Alma.Engine.World;
 
 namespace Alma.Engine;
 
@@ -16,7 +17,7 @@ public class AlmaEngine : IInitializable
  
     private readonly List<IEngineService> _services;
     private readonly EngineContext _context;
-    private readonly DispatcherCommand _commandDispatcher;
+    private readonly CommandDispatcherRoot _commandDispatcher;
 
     public AlmaEngine(string databaseFilePath)
     {
@@ -34,18 +35,17 @@ public class AlmaEngine : IInitializable
             _network,
             _bank
         ];
-        _context = new(_bank);
-        _commandDispatcher = new DispatcherCommand(
-            "root", 
-            new List<ICommand>(), 
-            shouldShowAvailableSubcommands:false
-            );
+        _context = new(_persistence, _bank);
+        _commandDispatcher = new CommandDispatcherRoot();
     }
     
     public void Initialize()
     {
         foreach (var service in _services)
             service.Initialize();
+
+        var worldInitializer = new WorldInitializer(_context);
+        worldInitializer.Run();
     }
     
     public void Dispose()

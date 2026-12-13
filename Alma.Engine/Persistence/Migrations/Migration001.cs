@@ -20,7 +20,7 @@ internal class Migration001 : IDatabaseMigration
             );
 
             INSERT INTO WorldMetadata (Key, Value)
-            VALUES ('IsInitialized', '0');
+            VALUES ('IsInitialized', 'false');
             """
             );
         command.Execute();

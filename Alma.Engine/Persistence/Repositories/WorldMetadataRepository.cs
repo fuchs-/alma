@@ -22,7 +22,7 @@ internal class WorldMetadataRepository : RepositoryBase
         using var command = _database.CreateCommand(
             """
             UPDATE WorldMetadata
-            SET Value = '1'
+            SET Value = 'true'
             WHERE Key = 'IsInitialized';
             """
             );
