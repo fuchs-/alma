@@ -4,6 +4,7 @@ using Alma.Engine.Core;
 using Alma.Engine.Network;
 using Alma.Engine.Persistence;
 using Alma.Engine.Terminal;
+using Alma.Engine.Triggers;
 using Alma.Engine.World;
 
 namespace Alma.Engine;
@@ -12,6 +13,7 @@ namespace Alma.Engine;
 public class AlmaEngine : IInitializable
 {
     private readonly PersistenceService _persistence;
+    private readonly TriggerService _triggers;
     private readonly NetworkService _network;
     private readonly BankService _bank;
  
@@ -22,6 +24,7 @@ public class AlmaEngine : IInitializable
     public AlmaEngine(string databaseFilePath)
     {
         _persistence = new(databaseFilePath);
+        _triggers = new();
         _network = new();
         
         _bank = new(
@@ -32,10 +35,15 @@ public class AlmaEngine : IInitializable
         _services =
         [
             _persistence,
+            _triggers,
             _network,
             _bank
         ];
-        _context = new(_persistence, _bank);
+        _context = new(
+            _persistence, 
+            _triggers, 
+            _bank
+            );
         _commandDispatcher = new CommandDispatcherRoot();
     }
     
@@ -61,6 +69,7 @@ public class AlmaEngine : IInitializable
 
     internal void SubmitCommand(string[] args, ITerminalOut stdout)
     {
+        _triggers.RunTriggers(_context);
         _commandDispatcher.Execute(args, stdout, _context);
     }
 }

@@ -1,10 +1,11 @@
 ﻿using Alma.Engine.Core;
+using Alma.Engine.Persistence.Repositories;
 
 namespace Alma.Engine.Banking;
 
 internal class BankService(
-    IBankAccountRepository _bankAccountRepo, 
-    IBankTransactionRepository _bankTransactionRepo
+    BankAccountRepository _accountRepo, 
+    BankTransactionRepository _transactionRepo
     ) 
     : IEngineService
 {
@@ -16,7 +17,7 @@ internal class BankService(
 
     public decimal? GetBalance(long id)
     {
-        var account = _bankAccountRepo.Get(id);
+        var account = _accountRepo.Get(id);
         return account?.Balance;
     }
     
@@ -26,11 +27,44 @@ internal class BankService(
             return false;
 
         var account = new BankAccount(id, 0);
-        _bankAccountRepo.Save(account);
+        _accountRepo.Save(account);
         
         return true;
     }
     
     private bool AccountExists(long id)
-        => _bankAccountRepo.Get(id) is not null;
+        => _accountRepo.Get(id) is not null;
+
+    public bool MakeTransaction(
+        long accountId, 
+        BankTransactionType type, 
+        decimal amount, 
+        string description = ""
+        )
+    {
+        // Account exists?
+        if (_accountRepo.Get(accountId) is not { } account)
+            return false;
+
+        // Account has funds?
+        if (type == BankTransactionType.Withdrawal
+            && account.Balance < amount)
+            return false;
+
+        account.ApplyTransaction(type, amount);
+        
+        _accountRepo.Save(account);
+        
+        var transaction = new BankTransaction(
+            _transactionRepo.NextId, 
+            accountId, 
+            type, 
+            amount, 
+            DateTime.Now, 
+            description
+            );
+        _transactionRepo.Add(transaction);
+        
+        return true;
+    }
 }

@@ -4,11 +4,24 @@ using Alma.Engine.Banking;
 
 namespace Alma.Engine.Persistence.Repositories;
 
-internal class BankTransactionRepository : RepositoryBase, IBankTransactionRepository
+internal class BankTransactionRepository : RepositoryBase
 {
+    public long NextId { get; private set; }
+    
     public BankTransactionRepository(IDatabaseConnection database)
         : base(database) { }
-    
+
+    public override void Initialize()
+    {
+        using var command = _database.CreateCommand(
+            """
+            SELECT COALESCE(MAX(Id), 0) + 1
+            FROM BankTransactions;
+            """
+            );
+        NextId = command.ExecuteScalar<long>();
+    }
+
     public BankTransaction? Get(long id)
     {
         using var command = _database.CreateCommand(
@@ -47,6 +60,8 @@ internal class BankTransactionRepository : RepositoryBase, IBankTransactionRepos
         command.AddParameter("@Description", transaction.Description);
 
         command.Execute();
+
+        NextId++;
     }
 
     public IReadOnlyList<BankTransaction> GetByAccount(long accountId, int limit = 50, int offset = 0)
@@ -91,7 +106,7 @@ internal class BankTransactionRepository : RepositoryBase, IBankTransactionRepos
         return new BankTransaction(
             reader.GetInt64(0),
             reader.GetInt64(1),
-            (TransactionType)reader.GetInt32(2),
+            (BankTransactionType)reader.GetInt32(2),
             amount,
             timestamp,
             reader.GetString(5)

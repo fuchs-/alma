@@ -3,7 +3,7 @@ using Alma.Engine.Banking;
 
 namespace Alma.Engine.Persistence.Repositories;
 
-internal class BankAccountRepository : RepositoryBase, IBankAccountRepository
+internal class BankAccountRepository : RepositoryBase
 {
     public BankAccountRepository(IDatabaseConnection database)
         :base(database) { }

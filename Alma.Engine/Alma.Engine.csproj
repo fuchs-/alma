@@ -13,6 +13,8 @@
 
     <ItemGroup>
       <Compile Remove="World\PlayerController.cs" />
+      <Compile Remove="Banking\IBankAccountRepository.cs" />
+      <Compile Remove="Banking\IBankTransactionRepository.cs" />
     </ItemGroup>
 
 </Project>

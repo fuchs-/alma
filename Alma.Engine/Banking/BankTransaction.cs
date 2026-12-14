@@ -3,13 +3,13 @@
 public readonly record struct BankTransaction(
     long Id,
     long AccountId,
-    TransactionType Type,
+    BankTransactionType Type,
     decimal Amount,
     DateTimeOffset Timestamp,
     string Description
     );
 
-public enum TransactionType
+public enum BankTransactionType
 {
     Deposit,
     Withdrawal,

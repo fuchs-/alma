@@ -4,6 +4,21 @@ public class BankAccount(long id, decimal balance)
 {
     public long Id { get; } = id;
     public decimal Balance { get; private set; } = balance;
+
+    public void ApplyTransaction(BankTransactionType type, decimal amount)
+    {
+        switch (type)
+        {
+            case BankTransactionType.Withdrawal:
+                Withdraw(amount);
+                break;
+            case BankTransactionType.Deposit:
+                Deposit(amount);
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(type));
+        }
+    }
     
     public void Deposit(decimal amount)
     {

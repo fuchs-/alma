@@ -1,6 +1,4 @@
-﻿using Alma.Engine.Banking;
-using Alma.Engine.Core;
-using Alma.Engine.Network;
+﻿using Alma.Engine.Core;
 using Alma.Engine.Persistence.Migrations;
 using Alma.Engine.Persistence.Repositories;
 using Alma.Engine.Persistence.Sqlite;
@@ -10,11 +8,11 @@ namespace Alma.Engine.Persistence;
 internal class PersistenceService : IEngineService
 {
     private readonly SqliteDatabase _database;
-    private IDatabaseConnection _connection;
+    private readonly IDatabaseConnection _connection;
     
-    public IBankAccountRepository BankAccountRepository { get; private set; }
-    public IBankTransactionRepository BankTransactionRepository { get; private set; }
-    public WorldMetadataRepository  WorldMetadataRepository { get; private set; }
+    public WorldMetadataRepository  WorldMetadataRepository { get; }
+    public BankAccountRepository BankAccountRepository { get; }
+    public BankTransactionRepository BankTransactionRepository { get; }
 
     public PersistenceService(string databaseFilePath)
     {
@@ -31,6 +29,10 @@ internal class PersistenceService : IEngineService
         _database.Initialize();
         _connection.Initialize();
         DatabaseMigrationRunner.Run(_connection);
+        
+        WorldMetadataRepository.Initialize();
+        BankAccountRepository.Initialize();
+        BankTransactionRepository.Initialize();
     }
 
     public void Dispose()

@@ -1,6 +1,8 @@
-﻿namespace Alma.Engine.Persistence.Repositories;
+﻿using Alma.Engine.Core;
 
-internal abstract class RepositoryBase
+namespace Alma.Engine.Persistence.Repositories;
+
+internal abstract class RepositoryBase : IInitializable
 {
     protected readonly IDatabaseConnection _database;
 
@@ -8,4 +10,8 @@ internal abstract class RepositoryBase
     {
         _database = database;
     }
+
+    public virtual void Initialize() { }
+
+    public virtual void Dispose() { }
 }
