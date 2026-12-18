@@ -1,16 +1,19 @@
 ﻿using Alma.Engine.Core;
+using Alma.Engine.Persistence;
 using Alma.Engine.Persistence.Repositories;
 
 namespace Alma.Engine.Banking;
 
-internal class BankService(
-    BankAccountRepository _accountRepo, 
-    BankTransactionRepository _transactionRepo
-    ) 
-    : IEngineService
+internal class BankService : IEngineService
 {
-    public void Initialize()
+    private BankAccountRepository _accountRepo = null!;
+    private BankTransactionRepository _transactionRepo = null!;
+    
+    public void Initialize(EngineContext context)
     {
+        var persistence = context.GetService<PersistenceService>();
+        _accountRepo = persistence.BankAccountRepository;
+        _transactionRepo = persistence.BankTransactionRepository;
     }
     
     public void Dispose() { }

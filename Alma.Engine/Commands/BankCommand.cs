@@ -1,4 +1,5 @@
-﻿using Alma.Engine.Core;
+﻿using Alma.Engine.Banking;
+using Alma.Engine.Core;
 using Alma.Engine.Terminal;
 
 namespace Alma.Engine.Commands;
@@ -26,8 +27,10 @@ internal class BankCommand : DispatcherCommand
         stdout.WriteLine("Bank of A");
         stdout.WriteLine("================");
 
+        var bank = context.GetService<BankService>();
+        
         var accountId = EngineConfig.PlayerBankAccountId;
-        var balance = context.Bank.GetBalance(accountId) ?? 0;
+        var balance = bank.GetBalance(accountId) ?? 0;
          
         stdout.WriteLine($"Account # {accountId}");
         stdout.WriteLine($"Balance   {balance}");

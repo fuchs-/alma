@@ -5,5 +5,10 @@ namespace Alma.Engine.Triggers;
 internal record Trigger(
     string Id,
     DateTime Timestamp,
-    TriggerAction Action
-    );
+    TriggerAction Action,
+    EngineServiceId OwnerId = EngineServiceId.None
+    )
+{
+    public bool ShouldNotifyOwner =>  OwnerId != EngineServiceId.None;
+}
+    

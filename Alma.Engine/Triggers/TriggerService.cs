@@ -4,10 +4,14 @@ namespace Alma.Engine.Triggers;
 
 internal class TriggerService : IEngineService
 {
+    private EngineContext _context = null!;
     private readonly PriorityQueue<Trigger, DateTime> _triggersQueue = new();
-    
-    public void Initialize() { }
-    
+
+    public void Initialize(EngineContext context)
+    {
+        _context = context;
+    }
+
     public void Dispose() { }
     
     public void AddTrigger(Trigger trigger) 
@@ -23,7 +27,13 @@ internal class TriggerService : IEngineService
             if (_triggersQueue.Peek().Timestamp > DateTime.Now)
                 return;
             var trigger = _triggersQueue.Dequeue();
-            trigger.Action.Run(context);
+            var success = trigger.Action.Run(context);
+
+            if (trigger.ShouldNotifyOwner)
+            {
+                var owner = context.GetService(trigger.OwnerId);
+                owner.TriggerDidRun(trigger.Id, success);
+            }
         }
     }
 }

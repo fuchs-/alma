@@ -1,7 +1,7 @@
 ﻿using Alma.Engine.Banking;
 using Alma.Engine.Core;
 
-namespace Alma.Engine.Triggers;
+namespace Alma.Engine.Triggers.Actions;
 
 internal class BankTransactionTriggerAction : TriggerAction
 {
@@ -14,7 +14,8 @@ internal class BankTransactionTriggerAction : TriggerAction
         long accountId, 
         BankTransactionType type, 
         decimal amount, 
-        string description
+        string description,
+        bool isRecurrent
         ) 
         : base("BankDeposit")
     {
@@ -24,13 +25,13 @@ internal class BankTransactionTriggerAction : TriggerAction
         _description = description;
     }
 
-    public override void Run(EngineContext context)
-    {
-        context.Bank.MakeTransaction(
+    public override bool Run(EngineContext context)
+        => context
+            .GetService<BankService>()
+            .MakeTransaction(
             _accountId,
             _type,
             _amount,
             _description
-        );
-    }
+            );
 }

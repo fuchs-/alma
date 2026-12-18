@@ -11,5 +11,5 @@ internal abstract class TriggerAction
         Name = name;
     }
 
-    public abstract void Run(EngineContext context);
+    public abstract bool Run(EngineContext context);
 }

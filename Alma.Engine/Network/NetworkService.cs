@@ -1,15 +1,10 @@
 ﻿using Alma.Engine.Core;
-using Alma.Engine.Terminal;
 
 namespace Alma.Engine.Network;
 
 internal class NetworkService : IEngineService
 {
-    public void Initialize()
-    {
-    }
+    public void Initialize(EngineContext context) { }
 
-    public void Dispose()
-    {
-    }
+    public void Dispose() { }
 }

@@ -1,32 +1,26 @@
 ﻿using Alma.Engine.Banking;
 using Alma.Engine.Core;
-using Alma.Engine.Persistence.Repositories;
+using Alma.Engine.Persistence;
 
 namespace Alma.Engine.World;
 
-internal class WorldInitializer
+internal static class WorldInitializer
 {
-    private readonly WorldMetadataRepository _repo;
-    private readonly BankService _bankService;
 
-    public WorldInitializer(
-        EngineContext context
-        )
+    public static void Run(EngineContext context)
     {
-        _repo = context.Persistence.WorldMetadataRepository;
-        _bankService = context.Bank;
-    }
-
-    public void Run()
-    {
-        if (_repo.GetIsInitialized())
+        var metadataRepo = context
+            .GetService<PersistenceService>()
+            .WorldMetadataRepository;
+        
+        if (metadataRepo.GetIsInitialized())
             return;
-
+        
         // Creating Player's Bank Account
-        _bankService.CreateAccountWithId(
+        context.GetService<BankService>().CreateAccountWithId(
             EngineConfig.PlayerBankAccountId
             );
         
-        _repo.SetInitialized();
+        metadataRepo.SetInitialized();
     }
 }

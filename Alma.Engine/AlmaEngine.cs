@@ -12,10 +12,7 @@ namespace Alma.Engine;
 // *** LONG LIVE THE MOTHER CLASS ***
 public class AlmaEngine : IInitializable
 {
-    private readonly PersistenceService _persistence;
     private readonly TriggerService _triggers;
-    private readonly NetworkService _network;
-    private readonly BankService _bank;
  
     private readonly List<IEngineService> _services;
     private readonly EngineContext _context;
@@ -23,37 +20,34 @@ public class AlmaEngine : IInitializable
 
     public AlmaEngine(string databaseFilePath)
     {
-        _persistence = new(databaseFilePath);
+        var persistence = new PersistenceService(databaseFilePath);
         _triggers = new();
-        _network = new();
-        
-        _bank = new(
-            _persistence.BankAccountRepository, 
-            _persistence.BankTransactionRepository
-            );
+        var network = new NetworkService();
+        var bank = new BankService();
 
         _services =
         [
-            _persistence,
+            persistence,
             _triggers,
-            _network,
-            _bank
+            network,
+            bank
         ];
         _context = new(
-            _persistence, 
+            persistence, 
             _triggers, 
-            _bank
+            bank,
+            network
             );
+        
         _commandDispatcher = new CommandDispatcherRoot();
     }
     
     public void Initialize()
     {
         foreach (var service in _services)
-            service.Initialize();
+            service.Initialize(_context);
 
-        var worldInitializer = new WorldInitializer(_context);
-        worldInitializer.Run();
+        WorldInitializer.Run(_context);
     }
     
     public void Dispose()

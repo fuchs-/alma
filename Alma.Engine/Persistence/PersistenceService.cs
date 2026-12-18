@@ -24,7 +24,7 @@ internal class PersistenceService : IEngineService
         WorldMetadataRepository = new WorldMetadataRepository(_connection);
     }
 
-    public void Initialize()
+    public void Initialize(EngineContext _)
     {
         _database.Initialize();
         _connection.Initialize();
